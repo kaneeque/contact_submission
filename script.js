@@ -9,45 +9,8 @@ const thankYouMessage = document.getElementById("thankYouMessage");
 const submissionError = document.getElementById("submissionError");
 const submitBtn = document.getElementById("submitBtn");
 
-const APP_SCRIPT_URL = "https://script.google.com/a/macros/elephantintheboardroom.in/s/AKfycbxpcKTtFSpU7gTn69jKgBHpIoPAmSiyG5itY51sM2IHrN9zhp6c6LqR3OFptjM4POGJ/exec";
+const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpcKTtFSpU7gTn69jKgBHpIoPAmSiyG5itY51sM2IHrN9zhp6c6LqR3OFptjM4POGJ/exec";
 
-async function test_data() {
-
-    // Sample form values
-    const payload = {
-        event: "test_data",
-
-        form_data: {
-            fname: fname.value || "John",
-            lname: lname.value || "Doe",
-            email: email.value || "john@example.com",
-            number: number.value || "9876543210"
-        }
-    };
-
-    // Push to DataLayer
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(payload);
-
-    console.log("DataLayer:", payload);
-
-    // Send the same data to Google Sheets
-    try {
-        await fetch(APP_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify(payload)
-        });
-
-        console.log("Request sent to Google Sheets");
-
-    } catch (error) {
-        console.error("Submission error:", error);
-    }
-}
 function showError(input, message) {
     const errorElement = document.getElementById(input.id + "Error");
 
@@ -148,6 +111,7 @@ email.addEventListener("input", validateEmail);
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
+
     const isFormValid =
         validateFirstName() &&
         validateLastName() &&
@@ -156,30 +120,44 @@ form.addEventListener("submit", async function (event) {
 
     if (!isFormValid) {
         return;
-    } 
-
-window.dataLayer = window.dataLayer || [];
-
-    window.dataLayer.push({
-        event: "test_data",
-
-        form_data: {
-        fname: "John",
-        lname: "Doe",
-        email: "john@example.com",
-        number: "9876543210"
     }
-    });
 
-    console.log("Data pushed successfully:", window.dataLayer);
+    const payload = {
+        event: "contact_form_submit",
+        form_data: {
+            fname: fname.value.trim(),
+            lname: lname.value.trim(),
+            email: email.value.trim(),
+            number: number.value.trim()
+        }
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+    submissionError.textContent = "";
+
+    try {
+        await fetch(APP_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
 
         form.reset();
-
         thankYouMessage.hidden = false;
-
-
         setTimeout(function () {
             thankYouMessage.hidden = true;
         }, 3000);
 
-    } );
+    } catch (error) {
+        submissionError.textContent = "Something went wrong. Please try again.";
+        console.error("Submission error:", error);
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit";
+});
