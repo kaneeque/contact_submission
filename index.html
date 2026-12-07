@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Form</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="form-card">
+
+          
+          <form id="contactForm" novalidate>
+              <h1>Contact Us</h1>
+              <p class="subtitle">Please enter your details below.</p>
+
+                <div class="form-group">
+                    <label for="fname">First Name</label>
+
+                    <input
+                        type="text" id="fname" name="fname" placeholder="Enter your first name" autocomplete="given-name"
+                    >
+
+                    <p class="error" id="fnameError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="lname">Last Name</label>
+
+                    <input
+                        type="text" id="lname" name="lname" placeholder="Enter your last name"  autocomplete="family-name"
+                    >
+
+                    <p class="error" id="lnameError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email"
+                    >
+
+                    <p class="error" id="emailError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="number">Phone Number</label>
+
+                    <input
+                        type="tel" id="number" name="number" placeholder="Enter your 10-digit mobile number" maxlength="10" inputmode="numeric"
+                        autocomplete="tel"
+                    >
+
+                    <p class="error" id="numberError"></p>
+                </div>
+
+                <button type="submit" id="submitBtn">Submit</button>
+
+               <p id="submissionError" class="error" role="alert"></p> 
+
+            </form>
+
+            <div id="thankYouMessage" class="success-message" hidden>
+
+                <h2>✓ Thank You!</h2>
+
+                <p>Your details have been submitted successfully.</p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
